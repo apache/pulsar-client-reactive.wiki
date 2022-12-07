@@ -54,6 +54,43 @@ Send the vote email to the dev mailing list.
 
 The source code should be validated that it matches the voted hash.
 
+Download the source artifacts
+```
+mkdir source-comparison
+cd source-comparison
+curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-1/pulsar-client-reactive-0.1.0-candidate-1.tar.gz
+curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-1/pulsar-client-reactive-0.1.0-candidate-1.tar.gz.asc
+curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-1/pulsar-client-reactive-0.1.0-candidate-1.tar.gz.sha512
+```
+
+Validate sha512 checksum
+```
+shasum -a 512 -c pulsar-client-reactive-0.1.0-candidate-1.tar.gz.sha512
+```
+
+Validate signature
+```
+gpg --verify pulsar-client-reactive-0.1.0-candidate-1.tar.gz.asc
+```
+
+Extract the sources
+```
+tar zxvf pulsar-client-reactive-0.1.0-candidate-1.tar.gz
+```
+
+Checkout the source from GitHub for comparison
+```
+# checkout with the tag in the vote email
+git clone --depth 1 -b v0.1.0-candidate-1 https://github.com/apache/pulsar-client-reactive pulsar-client-reactive-0.1.0-candidate-1-source
+# validate the the hash matches the revision mentioned in the vote email
+( cd pulsar-client-reactive-0.1.0-candidate-1-source && git rev-parse HEAD )
+```
+
+Compare
+```
+diff -r pulsar-client-reactive-0.1.0-candidate-1 pulsar-client-reactive-0.1.0-candidate-1-source
+```
+
 In addition, it's necessary to validate the binaries that will be published to Maven central if the vote passes.
 
 Example of setting Gradle or Maven build to use to release staging repository:
