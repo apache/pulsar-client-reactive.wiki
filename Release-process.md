@@ -34,7 +34,7 @@ svn commit -m "Add files for pulsar-client-reactive 0.1.0-candidate-1 release"
 ```
 
 
-### Commands to stage the artifacts
+### Commands to stage the maven artifacts
 
 This process is for MacOS and Linux.
 
