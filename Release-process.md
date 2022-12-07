@@ -7,6 +7,33 @@
 
 The version in the build must be set to the version that will be used after publishing.
 
+### Tagging the revision
+
+```
+# display the git revision
+git rev-parse HEAD
+# tag HEAD
+git tag v0.1.0-candidate-1
+# push the tag to origin (GitHub)
+git push origin v0.1.0-candidate-1
+```
+
+### Staging the source artifact
+
+```
+cd $HOME
+mkdir pulsar-client-reactive-releases
+cd pulsar-client-reactive-releases
+svn mkdir -m "Add directory for pulsar-client-reactive 0.1.0-candidate-1 release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-1
+cd pulsar-client-reactive-0.1.0-candidate-1
+curl -L -o pulsar-client-reactive-0.1.0-candidate-1.tar.gz https://github.com/apache/pulsar-client-reactive/archive/refs/tags/v0.1.0-candidate-1.tar.gz
+gpg --armor --output pulsar-client-reactive-0.1.0-candidate-1.tar.gz.asc --detach-sig pulsar-client-reactive-0.1.0-candidate-1.tar.gz
+shasum -a 512 pulsar-client-reactive-0.1.0-candidate-1.tar.gz > pulsar-client-reactive-0.1.0-candidate-1.tar.gz.sha512
+svn add pulsar-client-reactive-0.1.0-candidate-1.tar.gz{,.asc,.sha512}
+svn commit -m "Add files for pulsar-client-reactive 0.1.0-candidate-1 release"
+```
+
+
 ### Commands to stage the artifacts
 
 This process is for MacOS and Linux.
@@ -15,6 +42,8 @@ This process is for MacOS and Linux.
 # start the following command with a space to skip adding the command to shell history
  ./gradlew -PasfUsername=<your asf username> "-PasfPassword=<your asf password>" -Psigning.keyId=<your signing keyid> "-Psigning.password=<your signing password>" -Psigning.secretKeyRingFile=$HOME/.gnupg/secring.gpg publish
 ```
+
+
 
 ## Voting
 
