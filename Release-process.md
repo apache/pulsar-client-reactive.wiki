@@ -1,7 +1,11 @@
 
 # Release process for pulsar-client-reactive
 
+## Preparations
 
+### Setting the version
+
+The version in the build must be set to the version that will be used after publishing.
 
 ### Commands to stage the artifacts
 
