@@ -24,13 +24,17 @@ git push origin v0.1.0-candidate-1
 cd $HOME
 mkdir pulsar-client-reactive-releases
 cd pulsar-client-reactive-releases
-svn mkdir -m "Add directory for pulsar-client-reactive 0.1.0-candidate-1 release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-1
-cd pulsar-client-reactive-0.1.0-candidate-1
-curl -L -o pulsar-client-reactive-0.1.0-candidate-1.tar.gz https://github.com/apache/pulsar-client-reactive/archive/refs/tags/v0.1.0-candidate-1.tar.gz
-gpg --armor --output pulsar-client-reactive-0.1.0-candidate-1.tar.gz.asc --detach-sig pulsar-client-reactive-0.1.0-candidate-1.tar.gz
-shasum -a 512 pulsar-client-reactive-0.1.0-candidate-1.tar.gz > pulsar-client-reactive-0.1.0-candidate-1.tar.gz.sha512
-svn add pulsar-client-reactive-0.1.0-candidate-1.tar.gz{,.asc,.sha512}
-svn commit -m "Add files for pulsar-client-reactive 0.1.0-candidate-1 release"
+VERSION=0.1.0
+RCVERSION=0.1.0-candidate-2
+svn mkdir -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
+svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
+cd pulsar-client-reactive-$RCVERSION
+(cd $HOME/workspace-pulsar/pulsar-client-reactive && ./gradlew sourceTar)
+cp $HOME/workspace-pulsar/pulsar-client-reactive/build/pulsar-client-reactive-$VERSION-src.tar.gz .
+gpg --armor --output pulsar-client-reactive-$VERSION-src.tar.gz.asc --detach-sig pulsar-client-reactive-$VERSION-src.tar.gz
+shasum -a 512 pulsar-client-reactive-$VERSION-src.tar.gz > pulsar-client-reactive-$VERSION-src.tar.gz.sha512
+svn add pulsar-client-reactive-$VERSION-src.tar.gz{,.asc,.sha512}
+svn commit -m "Add files for pulsar-client-reactive $RCVERSION release"
 ```
 
 
@@ -58,37 +62,37 @@ Download the source artifacts
 ```
 mkdir source-comparison
 cd source-comparison
-curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-1/pulsar-client-reactive-0.1.0-candidate-1.tar.gz
-curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-1/pulsar-client-reactive-0.1.0-candidate-1.tar.gz.asc
-curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-1/pulsar-client-reactive-0.1.0-candidate-1.tar.gz.sha512
+curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-2/pulsar-client-reactive-0.1.0.tar.gz
+curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-2/pulsar-client-reactive-0.1.0.tar.gz.asc
+curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-2/pulsar-client-reactive-0.1.0.tar.gz.sha512
 ```
 
 Validate sha512 checksum
 ```
-shasum -a 512 -c pulsar-client-reactive-0.1.0-candidate-1.tar.gz.sha512
+shasum -a 512 -c pulsar-client-reactive-0.1.0.tar.gz.sha512
 ```
 
 Validate signature
 ```
-gpg --verify pulsar-client-reactive-0.1.0-candidate-1.tar.gz.asc
+gpg --verify pulsar-client-reactive-0.1.0.tar.gz.asc
 ```
 
 Extract the sources
 ```
-tar zxvf pulsar-client-reactive-0.1.0-candidate-1.tar.gz
+tar zxvf pulsar-client-reactive-0.1.0.tar.gz
 ```
 
 Checkout the source from GitHub for comparison
 ```
 # checkout with the tag in the vote email
-git clone --depth 1 -b v0.1.0-candidate-1 https://github.com/apache/pulsar-client-reactive pulsar-client-reactive-0.1.0-candidate-1-source
+git clone --depth 1 -b v0.1.0-candidate-2 https://github.com/apache/pulsar-client-reactive pulsar-client-reactive-0.1.0-candidate-2-source
 # validate the the hash matches the revision mentioned in the vote email
-( cd pulsar-client-reactive-0.1.0-candidate-1-source && git rev-parse HEAD )
+( cd pulsar-client-reactive-0.1.0-candidate-2-source && git rev-parse HEAD )
 ```
 
 Compare
 ```
-diff -r pulsar-client-reactive-0.1.0-candidate-1 pulsar-client-reactive-0.1.0-candidate-1-source
+diff -r pulsar-client-reactive-0.1.0 pulsar-client-reactive-0.1.0-candidate-2-source
 ```
 
 In addition, it's necessary to validate the binaries that will be published to Maven central if the vote passes.
@@ -100,7 +104,7 @@ With Gradle:
 ```groovy
 repositories {
     maven {
-        url 'https://repository.apache.org/content/repositories/orgapachepulsar-1194/'
+        url 'https://repository.apache.org/content/repositories/orgapachepulsar-1195/'
     }
 }
 
@@ -116,7 +120,7 @@ With Maven:
 <repository>
 	<id>apache.release.staging</id>
 	<name>Apache Release Staging Repository</name>
-	<url>https://repository.apache.org/content/repositories/orgapachepulsar-1194/</url>
+	<url>https://repository.apache.org/content/repositories/orgapachepulsar-1195/</url>
 	<releases>
 		<enabled>true</enabled>
 	</releases>
