@@ -69,17 +69,17 @@ curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-
 
 Validate sha512 checksum
 ```
-shasum -a 512 -c pulsar-client-reactive-0.1.0.tar.gz.sha512
+shasum -a 512 -c pulsar-client-reactive-0.1.0-src.tar.gz.sha512
 ```
 
 Validate signature
 ```
-gpg --verify pulsar-client-reactive-0.1.0.tar.gz.asc
+gpg --verify pulsar-client-reactive-0.1.0-src.tar.gz.asc
 ```
 
 Extract the sources
 ```
-tar zxvf pulsar-client-reactive-0.1.0.tar.gz
+tar zxvf pulsar-client-reactive-0.1.0-src.tar.gz
 ```
 
 Checkout the source from GitHub for comparison
