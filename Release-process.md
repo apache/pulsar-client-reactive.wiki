@@ -137,7 +137,7 @@ With Maven:
     </dependency>
     <dependency>
         <groupId>org.apache.pulsar</groupId>
-        <artifactId>reactive-pulsar-producer-cache-caffeine</artifactId>
+        <artifactId>pulsar-client-reactive-producer-cache-caffeine</artifactId>
         <version>0.1.0</version>
     </dependency>
 </dependencies>
