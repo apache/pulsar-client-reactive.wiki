@@ -230,3 +230,37 @@ svn move -m "Release Reactive client for Apache Pulsar $VERSION" https://dist.ap
          https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-reactive-$VERSION
 ```
 
+### Announce the release
+
+Wait for the maven packages to become available in Maven Central before announcing the release.
+
+```
+To: dev@pulsar.apache.org, users@pulsar.apache.org, announce@apache.org
+Subject: [ANNOUNCE] Released Reactive Java client for Apache Pulsar, version X.X.X
+
+The Apache Pulsar team is proud to announce the Reactive Java client for Apache Pulsar, version X.X.X.
+
+The Reactive Java client for Apache Pulsar exposes a Reactive Streams compatible Reactive client API for Apache Pulsar.
+Reactive programming is about non-blocking applications that are asynchronous and event-driven and require a small number of threads to scale. The Reactive Java client for Apache Pulsar supports non-blocking reactive asynchronous back pressure for producing and consuming messages so that the producing or consuming pipeline doesn't get overwhelmed by producing or consuming.
+
+The library provides an interface module "pulsar-client-reactive-api" that abstracts the Reactive client API.
+This interface is currently implemented by wrapping the Apache Pulsar Java client and adapting the existing async Java API to the the Reactive client API.
+
+Source package is available for download at
+https://archive.apache.org/dist/pulsar/pulsar-client-reactive-X.X.X
+
+Maven packages are available in Maven central. Please check 
+https://github.com/apache/pulsar-client-reactive#getting-it for usage with Maven or Gradle builds.
+
+Release Notes are at:
+https://github.com/apache/pulsar-client-reactive/releases/tag/vX.X.X
+
+We would like to thank the contributors that made the release possible.
+
+Regards,
+
+The Pulsar Team
+```
+
+Send the email in plain text mode since the announce@apache.org mailing list will reject messages with text/html content.
+In Gmail, there's an option to set `Plain text mode` in the `⋮`/ `More options` menu.
