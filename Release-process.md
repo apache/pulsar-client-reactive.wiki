@@ -13,9 +13,13 @@ The version in the build must be set to the version that will be used after publ
 # display the git revision
 git rev-parse HEAD
 # tag HEAD
-git tag v0.1.0-candidate-1
+VERSION=0.1.0
+RC=2
+TAG="v${VERSION}-candidate-${RC}"
+ASFUSER=asfuserid
+git tag -u $ASFUSER@apache.org $TAG -m "Release $TAG" $TAG
 # push the tag to origin (GitHub)
-git push origin v0.1.0-candidate-1
+git push origin $TAG
 ```
 
 ### Staging the source artifact
@@ -185,6 +189,19 @@ public class HelloPulsarClientReactive {
     }
 
 }
+```
+
+## Promoting the release, after the vote has passed
+
+Create the final git tag:
+
+```shell
+VERSION=0.1.0
+ASFUSER=asfuserid
+RC_TO_PROMOTE=2
+TAG_TO_PROMOTE="v$VERSION-candidate-$RC_TO_PROMOTE"
+git tag -u $ASFUSER@apache.org v$VERSION -m "Release v$VERSION" $TAG_TO_PROMOTE^{}
+git push origin v$VERSION
 ```
 
 
