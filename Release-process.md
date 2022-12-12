@@ -220,7 +220,7 @@ After releasing, the artifacts will be available under https://repository.apache
 
 ### Promote the source package to dist.apache.org releases (access only for PMC members)
 
-Please ask a PMC member to complete this step
+Please ask a PMC member to complete this step. This will make the source package available at https://archive.apache.org/dist/pulsar/.
 
 ```shell
 VERSION=0.1.0
