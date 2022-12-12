@@ -193,7 +193,8 @@ public class HelloPulsarClientReactive {
 
 ## Promoting the release, after the vote has passed
 
-Create the final git tag:
+
+### Create the git tag for the release based on the release candidate tag
 
 ```shell
 VERSION=0.1.0
@@ -204,8 +205,28 @@ git tag -u $ASFUSER@apache.org v$VERSION -m "Release v$VERSION" $TAG_TO_PROMOTE^
 git push origin v$VERSION
 ```
 
+### Create a release in GitHub from the tag
 
+Go to https://github.com/apache/pulsar-client-reactive/tags and create a release from the released tag.
+Create release notes. You can use GitHub's automated release notes generator to list all changes.
 
+### Promote the staged maven repository artifacts
 
+Verify the correct repository to stage in the release candidate vote email.
 
+Go to https://repository.apache.org/#stagingRepositories and release the correct repository.
+
+After releasing, the artifacts will be available under https://repository.apache.org/content/repositories/releases/org/apache/pulsar/ and then get synchronized to maven central under https://repo1.maven.org/maven2/org/apache/pulsar/. This might take a few hours.
+
+### Promote the source package to dist.apache.org releases (access only for PMC members)
+
+Please ask a PMC member to complete this step
+
+```shell
+VERSION=0.1.0
+RC_TO_PROMOTE=2
+ARTIFACT_TO_PROMOTE="pulsar-client-reactive-$VERSION-candidate-$RC_TO_PROMOTE"
+svn move -m "Release Reactive client for Apache Pulsar $VERSION" https://dist.apache.org/repos/dist/dev/pulsar/$ARTIFACT_TO_PROMOTE \
+         https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-reactive-$VERSION
+```
 
