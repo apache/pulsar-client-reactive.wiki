@@ -55,8 +55,41 @@ This process is for MacOS and Linux.
 
 ## Voting
 
-TBD
-Send the vote email to the dev mailing list.
+Send the vote email to the dev mailing list. Here's an example email:
+```
+To: dev@pulsar.apache.org
+Subject: [VOTE] Reactive Java client for Apache Pulsar 0.1.0 Candidate 2
+
+
+Following PIP-205: Reactive Java client for Apache Pulsar (
+https://github.com/apache/pulsar/issues/17335), this is release
+candidate 2 for the Reactive Java client for Apache Pulsar, version 0.1.0.
+
+*** Please download, test and vote on this release. This vote will stay open
+for at least 72 hours ***
+
+Note that we are voting upon the source (tag). Binaries in the Maven repository
+are provided for convenience.
+
+Source package:
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-2/
+
+SHA-512 checksums:
+dee10f0caa37f0b9b273b286627dec3abf289f5b1f7f3f4ea67bfaeff0f2bf4af57983b61df2cedc06536ddc513f550a16e1ec27cd525b3e832fbffe1b08962f pulsar-client-reactive-0.1.0-src.tar.gz
+
+Maven staging repo:
+https://repository.apache.org/content/repositories/orgapachepulsar-1195/
+
+The tag to be voted upon:
+v0.1.0-candidate-2 (d45c08827387bd8d2a0d6bdc542c2bf7e4ebcda8)
+https://github.com/apache/pulsar-client-reactive/releases/tag/v0.1.0-candidate-2
+
+Please download the source package, and follow detailed instructions for pulsar-client-reactive release validation at https://github.com/apache/pulsar-client-reactive/wiki/Release-process#release-validation .
+
+Best regards
+
+<Your name here>
+```
 
 ## Release Validation
 
