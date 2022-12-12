@@ -236,12 +236,12 @@ Wait for the maven packages to become available in Maven Central before announci
 
 ```
 To: dev@pulsar.apache.org, users@pulsar.apache.org, announce@apache.org
-Subject: [ANNOUNCE] Released Reactive Java client for Apache Pulsar, version X.X.X
+Subject: [ANNOUNCE] Released Reactive client for Apache Pulsar, version X.X.X
 
-The Apache Pulsar team is proud to announce the Reactive Java client for Apache Pulsar, version X.X.X.
+The Apache Pulsar team is proud to announce the Reactive client for Apache Pulsar, version X.X.X.
 
-The Reactive Java client for Apache Pulsar exposes a Reactive Streams compatible Reactive client API for Apache Pulsar.
-Reactive programming is about non-blocking applications that are asynchronous and event-driven and require a small number of threads to scale. The Reactive Java client for Apache Pulsar supports non-blocking reactive asynchronous back pressure for producing and consuming messages so that the producing or consuming pipeline doesn't get overwhelmed by producing or consuming.
+The Reactive client for Apache Pulsar exposes a Reactive Streams compatible Reactive client API for Apache Pulsar.
+Reactive programming is about non-blocking applications that are asynchronous and event-driven and require a small number of threads to scale. The Reactive client for Apache Pulsar supports non-blocking reactive asynchronous back pressure for producing and consuming messages so that the producing or consuming pipeline doesn't get overwhelmed by producing or consuming.
 
 The library provides an interface module "pulsar-client-reactive-api" that abstracts the Reactive client API.
 This interface is currently implemented by wrapping the Apache Pulsar Java client and adapting the existing async Java API to the the Reactive client API.
