@@ -30,11 +30,12 @@ mkdir pulsar-client-reactive-releases
 cd pulsar-client-reactive-releases
 VERSION=0.1.0
 RCVERSION=0.1.0-candidate-2
+PULSAR_CLIENT_REACTIVE_HOME="$HOME/workspace-pulsar/pulsar-client-reactive"
 svn mkdir -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
 svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
 cd pulsar-client-reactive-$RCVERSION
-(cd $HOME/workspace-pulsar/pulsar-client-reactive && ./gradlew sourceTar)
-cp $HOME/workspace-pulsar/pulsar-client-reactive/build/pulsar-client-reactive-$VERSION-src.tar.gz .
+(cd $PULSAR_CLIENT_REACTIVE_HOME && ./gradlew sourceTar)
+cp $PULSAR_CLIENT_REACTIVE_HOME/build/pulsar-client-reactive-$VERSION-src.tar.gz .
 gpg --armor --output pulsar-client-reactive-$VERSION-src.tar.gz.asc --detach-sig pulsar-client-reactive-$VERSION-src.tar.gz
 shasum -a 512 pulsar-client-reactive-$VERSION-src.tar.gz > pulsar-client-reactive-$VERSION-src.tar.gz.sha512
 svn add pulsar-client-reactive-$VERSION-src.tar.gz{,.asc,.sha512}
@@ -51,6 +52,11 @@ This process is for MacOS and Linux.
  ./gradlew -PasfUsername=<your asf username> "-PasfPassword=<your asf password>" -Psigning.keyId=<your signing keyid> "-Psigning.password=<your signing password>" -Psigning.secretKeyRingFile=$HOME/.gnupg/secring.gpg publish
 ```
 
+Log in to the ASF Nexus repository at https://repository.apache.org/
+
+Click on "Staging Repositories" on the left sidebar and then select the current Pulsar staging repo. This should be called something like orgapachepulsar-XYZ.
+
+Use the "Close" button to close the repository. This operation will take few minutes. Once complete click "Refresh" and now a link to the staging repository should be available, something like https://repository.apache.org/content/repositories/orgapachepulsar-XYZ
 
 
 ## Voting
