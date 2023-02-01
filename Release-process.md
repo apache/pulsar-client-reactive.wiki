@@ -17,7 +17,7 @@ VERSION=0.1.0
 RC=2
 TAG="v${VERSION}-candidate-${RC}"
 ASFUSER=asfuserid
-git tag -u $ASFUSER@apache.org $TAG -m "Release $TAG" $TAG
+git tag -u $ASFUSER@apache.org $TAG -m "Release $TAG"
 # push the tag to origin (GitHub)
 git push origin $TAG
 ```
