@@ -299,7 +299,7 @@ decoupled reactive interfaces makes it possible to implement a fully
 native reactive client in the future.
 
 Source package is available for download at
-https://archive.apache.org/dist/pulsar/pulsar-client-reactive-X.X.X/
+https://downloads.apache.org/pulsar/pulsar-client-reactive-X.X.X/
 
 Maven packages are available in Maven central. Please check
 https://github.com/apache/pulsar-client-reactive#getting-it for usage
