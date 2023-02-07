@@ -271,7 +271,11 @@ svn move -m "Release Reactive client for Apache Pulsar $VERSION" https://dist.ap
 
 ### Announce the release
 
-Wait for the maven packages to become available in Maven Central before announcing the release.
+Wait for the maven packages to become available in Maven Central and the sources to be available in `downloads.apache.org` before announcing the release.
+Use your `@apache.org` mail address to send the email for the announcement.
+Send the email in plain text mode since the announce@apache.org mailing list will reject messages with text/html content.
+In Gmail, there's an option to set `Plain text mode` in the `⋮`/ `More options` menu.
+
 
 ```
 To: dev@pulsar.apache.org, users@pulsar.apache.org, announce@apache.org
@@ -314,6 +318,3 @@ Regards,
 
 The Pulsar Team
 ```
-
-Send the email in plain text mode since the announce@apache.org mailing list will reject messages with text/html content.
-In Gmail, there's an option to set `Plain text mode` in the `⋮`/ `More options` menu.
