@@ -151,6 +151,7 @@ With Gradle:
 
 ```groovy
 repositories {
+    mavenCentral()
     maven {
         url 'https://repository.apache.org/content/repositories/orgapachepulsar-1195/'
     }
