@@ -32,7 +32,6 @@ svn --version
 Install if necessary (for Mac run `brew install svn`).
 
 ```
-cd $HOME
 VERSION=0.5.1
 RCVERSION=$VERSION-candidate-1
 APACHEID=asfuserid
@@ -40,6 +39,7 @@ KEY_ID=$(gpg --list-keys --with-colons $APACHEID@apache.org | egrep "^pub" | awk
 # Adjust the following as necessary to point to your local copy of the project repo
 PULSAR_CLIENT_REACTIVE_HOME="$HOME/workspace-pulsar/pulsar-client-reactive"
 
+cd $HOME
 mkdir pulsar-client-reactive-releases
 cd pulsar-client-reactive-releases
 svn mkdir -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
