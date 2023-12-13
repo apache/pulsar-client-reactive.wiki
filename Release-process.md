@@ -35,9 +35,9 @@ Install if necessary (for Mac run `brew install svn`).
 VERSION=0.5.1
 RCVERSION=$VERSION-candidate-1
 APACHEID=asfuserid
-KEY_ID=$(gpg --list-keys --with-colons $APACHEID@apache.org | egrep "^pub" | awk -F: '{print $5}')
 # Adjust the following as necessary to point to your local copy of the project repo
 PULSAR_CLIENT_REACTIVE_HOME="$HOME/workspace-pulsar/pulsar-client-reactive"
+KEY_ID=$(gpg --list-keys --with-colons $APACHEID@apache.org | egrep "^pub" | awk -F: '{print $5}')
 
 cd $HOME
 mkdir pulsar-client-reactive-releases
