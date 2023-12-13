@@ -20,24 +20,39 @@ ASFUSER=asfuserid
 git tag -u $ASFUSER@apache.org $TAG -m "Release $TAG"
 # push the tag to origin (GitHub)
 git push origin $TAG
+# if you are working from a fork, also tag upstream
+git push upstream $TAG
 ```
 
 ### Staging the source artifact
+Ensure SVN is installed by running:
+```
+svn --version
+```
+Install if necessary (for Mac run `brew install svn`).
 
 ```
 cd $HOME
-mkdir pulsar-client-reactive-releases
-cd pulsar-client-reactive-releases
 VERSION=0.5.1
 RCVERSION=$VERSION-candidate-1
+APACHEID=asfuserid
+KEY_ID=$(gpg --list-keys --with-colons $APACHEID@apache.org | egrep "^pub" | awk -F: '{print $5}')
+# Adjust the following as necessary to point to your local copy of the project repo
 PULSAR_CLIENT_REACTIVE_HOME="$HOME/workspace-pulsar/pulsar-client-reactive"
+
+mkdir pulsar-client-reactive-releases
+cd pulsar-client-reactive-releases
 svn mkdir -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
 svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
 cd pulsar-client-reactive-$RCVERSION
 (cd $PULSAR_CLIENT_REACTIVE_HOME && ./gradlew sourceTar)
 cp $PULSAR_CLIENT_REACTIVE_HOME/build/pulsar-client-reactive-$VERSION-src.tar.gz .
-gpg --armor --output pulsar-client-reactive-$VERSION-src.tar.gz.asc --detach-sig pulsar-client-reactive-$VERSION-src.tar.gz
+gpg --default-key $KEY_ID --armor --output pulsar-client-reactive-$VERSION-src.tar.gz.asc --detach-sig pulsar-client-reactive-$VERSION-src.tar.gz
 shasum -a 512 pulsar-client-reactive-$VERSION-src.tar.gz > pulsar-client-reactive-$VERSION-src.tar.gz.sha512
+
+# execute the following and copy the output to go into the VOTE email below
+shasum -a 512 pulsar-client-reactive-$VERSION-src.tar.gz
+
 svn add pulsar-client-reactive-$VERSION-src.tar.gz{,.asc,.sha512}
 svn commit -m "Add files for pulsar-client-reactive $RCVERSION release"
 ```
