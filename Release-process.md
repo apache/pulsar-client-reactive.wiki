@@ -13,8 +13,8 @@ The version in the build must be set to the version that will be used after publ
 # display the git revision
 git rev-parse HEAD
 # tag HEAD
-VERSION=0.1.0
-RC=2
+VERSION=0.5.1
+RC=1
 TAG="v${VERSION}-candidate-${RC}"
 ASFUSER=asfuserid
 git tag -u $ASFUSER@apache.org $TAG -m "Release $TAG"
@@ -28,8 +28,8 @@ git push origin $TAG
 cd $HOME
 mkdir pulsar-client-reactive-releases
 cd pulsar-client-reactive-releases
-VERSION=0.1.0
-RCVERSION=0.1.0-candidate-2
+VERSION=0.5.1
+RCVERSION=$VERSION-candidate-1
 PULSAR_CLIENT_REACTIVE_HOME="$HOME/workspace-pulsar/pulsar-client-reactive"
 svn mkdir -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
 svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
@@ -64,7 +64,7 @@ Use the "Close" button to close the repository. This operation will take few min
 Send the vote email to the dev mailing list. Here's an example email:
 ```
 To: dev@pulsar.apache.org
-Subject: [VOTE] Reactive Java client for Apache Pulsar 0.1.0 Candidate 2
+Subject: [VOTE] Reactive Java client for Apache Pulsar 0.5.1 Candidate 1
 
 
 Following PIP-205: Reactive Java client for Apache Pulsar (
@@ -78,17 +78,17 @@ Note that we are voting upon the source (tag). Binaries in the Maven repository
 are provided for convenience.
 
 Source package:
-https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-2/
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.5.1-candidate-1/
 
 SHA-512 checksums:
-dee10f0caa37f0b9b273b286627dec3abf289f5b1f7f3f4ea67bfaeff0f2bf4af57983b61df2cedc06536ddc513f550a16e1ec27cd525b3e832fbffe1b08962f pulsar-client-reactive-0.1.0-src.tar.gz
+dee10f0caa37f0b9b273b286627dec3abf289f5b1f7f3f4ea67bfaeff0f2bf4af57983b61df2cedc06536ddc513f550a16e1ec27cd525b3e832fbffe1b08962f pulsar-client-reactive-0.5.1-src.tar.gz
 
 Maven staging repo:
 https://repository.apache.org/content/repositories/orgapachepulsar-1195/
 
 The tag to be voted upon:
-v0.1.0-candidate-2 (d45c08827387bd8d2a0d6bdc542c2bf7e4ebcda8)
-https://github.com/apache/pulsar-client-reactive/releases/tag/v0.1.0-candidate-2
+v0.5.1-candidate-1 (d45c08827387bd8d2a0d6bdc542c2bf7e4ebcda8)
+https://github.com/apache/pulsar-client-reactive/releases/tag/v0.5.1-candidate-1
 
 Please download the source package, and follow detailed instructions for pulsar-client-reactive release validation at https://github.com/apache/pulsar-client-reactive/wiki/Release-process#release-validation .
 
@@ -103,21 +103,25 @@ The source code should be validated that it matches the voted hash.
 
 Download the source artifacts
 ```
+VERSION=0.5.1
+RC=1
 mkdir source-comparison
 cd source-comparison
-curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-2/pulsar-client-reactive-0.1.0-src.tar.gz
-curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-2/pulsar-client-reactive-0.1.0-src.tar.gz.asc
-curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.1.0-candidate-2/pulsar-client-reactive-0.1.0-src.tar.gz.sha512
+curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$VERSION-candidate-$RC/pulsar-client-reactive-$VERSION-src.tar.gz
+curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$VERSION-candidate-$RC/pulsar-client-reactive-$VERSION-src.tar.gz.asc
+curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/
+pulsar-client-reactive-0.1.0-candidate-2/pulsar-client-reactive-0.1.0-src.tar.gz.asc
+curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$VERSION-candidate-$RC/pulsar-client-reactive-$VERSION-src.tar.gz.sha512
 ```
 
 Validate sha512 checksum
 ```
-shasum -a 512 -c pulsar-client-reactive-0.1.0-src.tar.gz.sha512
+shasum -a 512 -c pulsar-client-reactive-$VERSION-src.tar.gz.sha512
 ```
 
 Validate signature
 ```
-gpg --verify pulsar-client-reactive-0.1.0-src.tar.gz.asc
+gpg --verify pulsar-client-reactive-$VERSION-src.tar.gz.asc
 ```
 
 If the key is missing in your local key ring, you can import all Apache Pulsar committer keys with this command:
@@ -127,20 +131,20 @@ gpg --import <(curl https://dist.apache.org/repos/dist/release/pulsar/KEYS)
 
 Extract the sources
 ```
-tar zxvf pulsar-client-reactive-0.1.0-src.tar.gz
+tar zxvf pulsar-client-reactive-$VERSION-src.tar.gz
 ```
 
 Checkout the source from GitHub for comparison
 ```
 # checkout with the tag in the vote email
-git clone --depth 1 -b v0.1.0-candidate-2 https://github.com/apache/pulsar-client-reactive pulsar-client-reactive-0.1.0-candidate-2-source
+git clone --depth 1 -b v$VERSION-candidate-$RC https://github.com/apache/pulsar-client-reactive pulsar-client-reactive-$VERSION-candidate-$RC-source
 # validate the the hash matches the revision mentioned in the vote email
-( cd pulsar-client-reactive-0.1.0-candidate-2-source && git rev-parse HEAD )
+( cd pulsar-client-reactive-$VERSION-candidate-$RC-source && git rev-parse HEAD )
 ```
 
 Compare
 ```
-diff -r pulsar-client-reactive-0.1.0 pulsar-client-reactive-0.1.0-candidate-2-source
+diff -r pulsar-client-reactive-$VERSION pulsar-client-reactive-$VERSION-candidate-$RC-source
 ```
 
 In addition, it's necessary to validate the binaries that will be published to Maven central if the vote passes.
@@ -158,8 +162,8 @@ repositories {
 }
 
 dependencies {
-    implementation "org.apache.pulsar:pulsar-client-reactive-adapter:0.1.0"
-    implementation "org.apache.pulsar:pulsar-client-reactive-producer-cache-caffeine:0.1.0"
+    implementation "org.apache.pulsar:pulsar-client-reactive-adapter:0.5.1"
+    implementation "org.apache.pulsar:pulsar-client-reactive-producer-cache-caffeine:0.5.1"
 }
 ```
 
@@ -182,12 +186,12 @@ With Maven:
     <dependency>
         <groupId>org.apache.pulsar</groupId>
         <artifactId>pulsar-client-reactive-adapter</artifactId>
-        <version>0.1.0</version>
+        <version>0.5.1</version>
     </dependency>
     <dependency>
         <groupId>org.apache.pulsar</groupId>
         <artifactId>pulsar-client-reactive-producer-cache-caffeine</artifactId>
-        <version>0.1.0</version>
+        <version>0.5.1</version>
     </dependency>
 </dependencies>
 ```
@@ -209,7 +213,7 @@ public class HelloPulsarClientReactive {
 
     public static void main(String[] args) throws PulsarClientException, InterruptedException {
         // Before running this, start Pulsar within docker with this command:
-        // docker run -it -p 8080:8080 -p 6650:6650 apachepulsar/pulsar:2.10.2 /pulsar/bin/pulsar standalone -nss -nfw
+        // docker run -it -p 8080:8080 -p 6650:6650 apachepulsar/pulsar:3.1.1 /pulsar/bin/pulsar standalone -nss -nfw
 
         try (PulsarClient pulsarClient = PulsarClient.builder().serviceUrl("pulsar://localhost:6650").build()) {
 
@@ -242,7 +246,7 @@ public class HelloPulsarClientReactive {
 ### Create the git tag for the release based on the release candidate tag
 
 ```shell
-VERSION=0.1.0
+VERSION=0.5.1
 ASFUSER=asfuserid
 RC_TO_PROMOTE=2
 TAG_TO_PROMOTE="v$VERSION-candidate-$RC_TO_PROMOTE"
@@ -268,7 +272,7 @@ After releasing, the artifacts will be available under https://repository.apache
 Please ask a PMC member to complete this step. This will make the source package available at https://archive.apache.org/dist/pulsar/.
 
 ```shell
-VERSION=0.1.0
+VERSION=0.5.1
 RC_TO_PROMOTE=2
 ARTIFACT_TO_PROMOTE="pulsar-client-reactive-$VERSION-candidate-$RC_TO_PROMOTE"
 svn move -m "Release Reactive client for Apache Pulsar $VERSION" https://dist.apache.org/repos/dist/dev/pulsar/$ARTIFACT_TO_PROMOTE \
