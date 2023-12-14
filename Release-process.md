@@ -124,8 +124,6 @@ mkdir source-comparison
 cd source-comparison
 curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$VERSION-candidate-$RC/pulsar-client-reactive-$VERSION-src.tar.gz
 curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$VERSION-candidate-$RC/pulsar-client-reactive-$VERSION-src.tar.gz.asc
-curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/
-pulsar-client-reactive-0.1.0-candidate-2/pulsar-client-reactive-0.1.0-src.tar.gz.asc
 curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$VERSION-candidate-$RC/pulsar-client-reactive-$VERSION-src.tar.gz.sha512
 ```
 
