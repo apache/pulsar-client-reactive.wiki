@@ -341,3 +341,15 @@ Regards,
 
 The Pulsar Team
 ```
+
+### Update the latest released version in README.adoc file
+
+Here's a command line approach:
+
+```
+VERSION=0.5.1
+sed -i "s/^:latest_version: .*/:latest_version: $VERSION/" README.adoc
+git add README.adoc
+git commit -m "Update version in README.adoc to $VERSION"
+```
+
