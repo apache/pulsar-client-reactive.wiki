@@ -10,16 +10,20 @@ The version in the build must be set to the version that will be used after publ
 ### Tagging the revision
 
 ```
-# display the git revision
-git rev-parse HEAD
-# tag HEAD
 VERSION=0.5.1
 RC=1
 TAG="v${VERSION}-candidate-${RC}"
 ASFUSER=asfuserid
+
+# display the git revision
+git rev-parse HEAD
+
+# tag HEAD
 git tag -u $ASFUSER@apache.org $TAG -m "Release $TAG"
+
 # push the tag to origin (GitHub)
 git push origin $TAG
+
 # if you are working from a fork, also tag upstream
 git push upstream $TAG
 ```
@@ -37,25 +41,31 @@ RCVERSION=$VERSION-candidate-1
 APACHEID=asfuserid
 # Adjust the following as necessary to point to your local copy of the project repo
 PULSAR_CLIENT_REACTIVE_HOME="$HOME/workspace-pulsar/pulsar-client-reactive"
-
-# execute the following and copy the output to use in staging maven section below 
 KEY_ID=$(gpg --list-keys --with-colons $APACHEID@apache.org | egrep "^pub" | awk -F: '{print $5}')
-
 cd $HOME
 mkdir pulsar-client-reactive-releases
 cd pulsar-client-reactive-releases
-svn mkdir -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
+
+svn mkdir -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-
+reactive-$RCVERSION
+
 svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
+
 cd pulsar-client-reactive-$RCVERSION
+
 (cd $PULSAR_CLIENT_REACTIVE_HOME && ./gradlew sourceTar)
+
 cp $PULSAR_CLIENT_REACTIVE_HOME/build/pulsar-client-reactive-$VERSION-src.tar.gz .
+
 gpg --default-key $KEY_ID --armor --output pulsar-client-reactive-$VERSION-src.tar.gz.asc --detach-sig pulsar-client-reactive-$VERSION-src.tar.gz
+
 shasum -a 512 pulsar-client-reactive-$VERSION-src.tar.gz > pulsar-client-reactive-$VERSION-src.tar.gz.sha512
 
 # execute the following and copy the output to go into the VOTE email below
 shasum -a 512 pulsar-client-reactive-$VERSION-src.tar.gz
 
 svn add pulsar-client-reactive-$VERSION-src.tar.gz{,.asc,.sha512}
+
 svn commit -m "Add files for pulsar-client-reactive $RCVERSION release"
 ```
 
@@ -65,8 +75,20 @@ svn commit -m "Add files for pulsar-client-reactive $RCVERSION release"
 This process is for MacOS and Linux.
 
 ```bash
+APACHEID=asfuserid
+# Adjust the following as necessary to point to your local copy of the project repo
+PULSAR_CLIENT_REACTIVE_HOME="$HOME/workspace-pulsar/pulsar-client-reactive"
+cd $PULSAR_CLIENT_REACTIVE_HOME
+
+# Get the 8 digit short key id required by Gradle publish/sign plugin
+KEY_ID=$(gpg --list-keys --with-colons --keyid-format short $APACHEID@apache.org | egrep "^pub" | awk -F: '{print $5}' | grep -o '........$')
+echo "$KEY_ID"
+
+# Export apache key in format required by Gradle publish/sign plugin
+gpg -o $HOME/.gnupg/secring.kbx --export-secret-key $APACHEID@apache.org
+
 # start the following command with a space to skip adding the command to shell history
- ./gradlew -PasfUsername=<your asf username> "-PasfPassword=<your asf password>" -Psigning.keyId=<your signing keyid> "-Psigning.password=<your signing password>" -Psigning.secretKeyRingFile=$HOME/.gnupg/secring.gpg publish
+ ./gradlew -PasfUsername=$APACHEID '-PasfPassword=<your asf password>' -Psigning.keyId=$KEY_ID '-Psigning.password=<your signing password>' -Psigning.secretKeyRingFile=$HOME/secring.kbx publish
 ```
 
 Log in to the ASF Nexus repository at https://repository.apache.org/
