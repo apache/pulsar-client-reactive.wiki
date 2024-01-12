@@ -184,9 +184,15 @@ Compare
 diff -r pulsar-client-reactive-$VERSION pulsar-client-reactive-$VERSION-candidate-$RC-source
 ```
 
+### Validating Binaries
 In addition, it's necessary to validate the binaries that will be published to Maven central if the vote passes.
 
-Example of setting Gradle or Maven build to use to release staging repository:
+The [validate_staging_repo.sh](https://github.com/apache/pulsar-client-reactive/blob/main/scripts/validate_staging_repo.sh) script can be executed to validate that the staging repo contains the expected artifacts by building a simple application with Gradle that uses the artifacts.
+
+#### Validating Binaries Manually
+If you prefer to validate the binaries manually, follow these steps.
+
+Here is an example of setting Gradle or Maven build to use to release staging repository:
 
 With Gradle:
 
