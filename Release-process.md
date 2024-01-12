@@ -99,6 +99,7 @@ Use the "Close" button to close the repository. This operation will take few min
 
 > [!NOTE]  
 > If the close operation fails w/ sigining validation errors saying your public key can not be found, be sure your key is uploaded to the key servers by following [these steps](https://pulsar.apache.org/contribute/create-gpg-keys/#upload-the-key-to-a-public-key-server). Then attempt to close the repository again.
+> If the re-attempt fails and you are sure your keys are available on the key servers, then drop the repository and repeat the above steps to re-stage the repo.
 
 ## Voting
 
