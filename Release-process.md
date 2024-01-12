@@ -37,6 +37,8 @@ RCVERSION=$VERSION-candidate-1
 APACHEID=asfuserid
 # Adjust the following as necessary to point to your local copy of the project repo
 PULSAR_CLIENT_REACTIVE_HOME="$HOME/workspace-pulsar/pulsar-client-reactive"
+
+# execute the following and copy the output to use in staging maven section below 
 KEY_ID=$(gpg --list-keys --with-colons $APACHEID@apache.org | egrep "^pub" | awk -F: '{print $5}')
 
 cd $HOME
