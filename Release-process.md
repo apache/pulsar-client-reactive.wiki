@@ -85,7 +85,7 @@ KEY_ID=$(gpg --list-keys --with-colons --keyid-format short $APACHEID@apache.org
 echo "$KEY_ID"
 
 # Export apache key in format required by Gradle publish/sign plugin
-gpg -o $HOME/.gnupg/secring.kbx --export-secret-key $APACHEID@apache.org
+gpg -o $HOME/.gnupg/secring.kbx --export-secret-key $KEY_ID
 
 # start the following command with a space to skip adding the command to shell history
  ./gradlew -PasfUsername=$APACHEID '-PasfPassword=<your asf password>' -Psigning.keyId=$KEY_ID '-Psigning.password=<your signing password>' -Psigning.secretKeyRingFile=$HOME/secring.kbx publish
