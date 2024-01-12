@@ -164,10 +164,11 @@ Validate signature
 gpg --verify pulsar-client-reactive-$VERSION-src.tar.gz.asc
 ```
 
-If the key is missing in your local key ring, you can import all Apache Pulsar committer keys with this command:
-```
-gpg --import <(curl https://dist.apache.org/repos/dist/release/pulsar/KEYS)
-```
+> [!TIP]  
+> If the key is missing in your local key ring, you can import all Apache Pulsar committer keys with this command:
+> ```
+> gpg --import <(curl https://dist.apache.org/repos/dist/release/pulsar/KEYS)
+> ```
 
 Extract the sources
 ```
