@@ -302,12 +302,15 @@ public class HelloPulsarClientReactive {
 ### Create the git tag for the release based on the release candidate tag
 
 ```shell
-VERSION=0.5.1
+VERSION=0.5.2
 ASFUSER=asfuserid
-RC_TO_PROMOTE=2
+RC_TO_PROMOTE=1
 TAG_TO_PROMOTE="v$VERSION-candidate-$RC_TO_PROMOTE"
 git tag -u $ASFUSER@apache.org v$VERSION -m "Release v$VERSION" $TAG_TO_PROMOTE^{}
 git push origin v$VERSION
+
+# if you are working from a fork, also push upstream
+git push upstream v$VERSION
 ```
 
 ### Create a release in GitHub from the tag
@@ -328,8 +331,8 @@ After releasing, the artifacts will be available under https://repository.apache
 Please ask a PMC member to complete this step. This will make the source package available at https://archive.apache.org/dist/pulsar/.
 
 ```shell
-VERSION=0.5.1
-RC_TO_PROMOTE=2
+VERSION=0.5.2
+RC_TO_PROMOTE=1
 ARTIFACT_TO_PROMOTE="pulsar-client-reactive-$VERSION-candidate-$RC_TO_PROMOTE"
 svn move -m "Release Reactive client for Apache Pulsar $VERSION" https://dist.apache.org/repos/dist/dev/pulsar/$ARTIFACT_TO_PROMOTE \
          https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-reactive-$VERSION
