@@ -193,6 +193,15 @@ In addition, it's necessary to validate the binaries that will be published to M
 
 The [validate_staging_repo.sh](https://github.com/apache/pulsar-client-reactive/blob/main/scripts/validate_staging_repo.sh) script can be executed to validate that the staging repo contains the expected artifacts by building a simple application with Gradle that uses the artifacts.
 
+example of using the `validate_staging_repo.sh` script:
+```
+VERSION=0.5.2
+# check the release vote email for the staging repo url
+STAGING_REPO=https://repository.apache.org/content/repositories/orgapachepulsar-1261
+./scripts/validate_staging_repo.sh $VERSION $STAGING_REPO
+```
+
+
 #### Validating Binaries Manually
 If you prefer to validate the binaries manually, follow these steps.
 
