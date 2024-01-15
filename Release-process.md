@@ -46,7 +46,7 @@ cd $HOME
 mkdir pulsar-client-reactive-releases
 cd pulsar-client-reactive-releases
 
-svn mkdir -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-
+svn mkdir --username $APACHEID -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-
 reactive-$RCVERSION
 
 svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
@@ -334,7 +334,8 @@ Please ask a PMC member to complete this step. This will make the source package
 VERSION=0.5.2
 RC_TO_PROMOTE=1
 ARTIFACT_TO_PROMOTE="pulsar-client-reactive-$VERSION-candidate-$RC_TO_PROMOTE"
-svn move -m "Release Reactive client for Apache Pulsar $VERSION" https://dist.apache.org/repos/dist/dev/pulsar/$ARTIFACT_TO_PROMOTE \
+APACHEID=asfuserid
+svn move --username $APACHEID -m "Release Reactive client for Apache Pulsar $VERSION" https://dist.apache.org/repos/dist/dev/pulsar/$ARTIFACT_TO_PROMOTE \
          https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-reactive-$VERSION
 ```
 
