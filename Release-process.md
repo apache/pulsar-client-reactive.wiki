@@ -406,7 +406,7 @@ Here's a command line approach for Linux:
 VERSION=0.5.3
 sed -i "s/^:latest_version: .*/:latest_version: $VERSION/" README.adoc
 git add README.adoc
-git commit -m "Update version in README.adoc to $VERSION"
+git commit -m "[Release 0.5.3] Update latest version in README.adoc to $VERSION"
 ```
 
 Here's a command line approach for Mac:
@@ -414,5 +414,5 @@ Here's a command line approach for Mac:
 VERSION=0.5.3
 sed -i '' "s/^:latest_version: .*/:latest_version: $VERSION/" README.adoc
 git add README.adoc
-git commit -m "Update version in README.adoc to $VERSION"
+git commit -m "[Release 0.5.3] Update latest version in README.adoc to $VERSION"
 ```
