@@ -417,8 +417,6 @@ git add README.adoc
 git commit -m "[Release 0.5.3] Update latest version in README.adoc to $VERSION"
 ```
 
-```
-
 ### Update to the next snapshot version
 
 Here's a command line approach for Linux:
