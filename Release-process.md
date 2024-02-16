@@ -416,3 +416,25 @@ sed -i '' "s/^:latest_version: .*/:latest_version: $VERSION/" README.adoc
 git add README.adoc
 git commit -m "[Release 0.5.3] Update latest version in README.adoc to $VERSION"
 ```
+
+```
+
+### Update to the next snapshot version
+
+Here's a command line approach for Linux:
+```
+VERSION=0.5.3
+NEXT_SNAPSHOT=0.5.4-SNAPSHOT
+sed -i "s/version=$VERSION/version=$NEXT_SNAPSHOT/g" gradle.properties
+git add gradle.properties
+git commit -m "[Release $VERSION] Update next snapshot version to $NEXT_SNAPSHOT"
+```
+
+Here's a command line approach for Mac:
+```
+VERSION=0.5.3
+NEXT_SNAPSHOT=0.5.4-SNAPSHOT
+sed -i '' "s/version=$VERSION/version=$NEXT_SNAPSHOT/g" gradle.properties
+git add gradle.properties
+git commit -m "[Release $VERSION] Update next snapshot version to $NEXT_SNAPSHOT"
+```
