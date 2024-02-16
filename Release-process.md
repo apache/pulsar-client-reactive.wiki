@@ -10,16 +10,16 @@ The version in the build must be set to the version that will be used after publ
 ### Tagging the revision
 
 ```
-VERSION=0.5.1
+VERSION=0.5.3
 RC=1
 TAG="v${VERSION}-candidate-${RC}"
-ASFUSER=asfuserid
+APACHEID=asfuserid
 
 # display the git revision
 git rev-parse HEAD
 
 # tag HEAD
-git tag -u $ASFUSER@apache.org $TAG -m "Release $TAG"
+git tag -u $APACHEID@apache.org $TAG -m "Release $TAG"
 
 # push the tag to origin (GitHub)
 git push origin $TAG
@@ -36,7 +36,7 @@ svn --version
 Install if necessary (for Mac run `brew install svn`).
 
 ```
-VERSION=0.5.1
+VERSION=0.5.3
 RCVERSION=$VERSION-candidate-1
 APACHEID=asfuserid
 # Adjust the following as necessary to point to your local copy of the project repo
@@ -106,12 +106,12 @@ Use the "Close" button to close the repository. This operation will take few min
 Send the vote email to the dev mailing list. Here's an example email:
 ```
 To: dev@pulsar.apache.org
-Subject: [VOTE] Reactive Java client for Apache Pulsar 0.5.1 Candidate 1
+Subject: [VOTE] Reactive Java client for Apache Pulsar 0.5.3 Candidate 1
 
 
 Following PIP-205: Reactive Java client for Apache Pulsar (
 https://github.com/apache/pulsar/issues/17335), this is release
-candidate 2 for the Reactive Java client for Apache Pulsar, version 0.1.0.
+candidate 1 for the Reactive Java client for Apache Pulsar, version 0.5.3.
 
 *** Please download, test and vote on this release. This vote will stay open
 for at least 72 hours ***
@@ -120,17 +120,18 @@ Note that we are voting upon the source (tag). Binaries in the Maven repository
 are provided for convenience.
 
 Source package:
-https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.5.1-candidate-1/
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-0.5.3-candidate-1/
 
 SHA-512 checksums:
-dee10f0caa37f0b9b273b286627dec3abf289f5b1f7f3f4ea67bfaeff0f2bf4af57983b61df2cedc06536ddc513f550a16e1ec27cd525b3e832fbffe1b08962f pulsar-client-reactive-0.5.1-src.tar.gz
+3ba5c623d11329c3336657b3e081ae80a2ee581b1a206d4d5e1e84642ad143cab8462ef325cfa1082b89c18dae65b9bf51f063c97bd970fecb0d8b943bb28535
+ pulsar-client-reactive-0.5.3-src.tar.gz
 
 Maven staging repo:
-https://repository.apache.org/content/repositories/orgapachepulsar-1195/
+https://repository.apache.org/content/repositories/orgapachepulsar-1266/
 
 The tag to be voted upon:
-v0.5.1-candidate-1 (d45c08827387bd8d2a0d6bdc542c2bf7e4ebcda8)
-https://github.com/apache/pulsar-client-reactive/releases/tag/v0.5.1-candidate-1
+v0.5.3-candidate-1 (8c8d087abaa04c413150d6931451996e9fad8c2c)
+https://github.com/apache/pulsar-client-reactive/releases/tag/v0.5.3-candidate-1
 
 Please download the source package, and follow detailed instructions for pulsar-client-reactive release validation at https://github.com/apache/pulsar-client-reactive/wiki/Release-process#release-validation .
 
@@ -139,13 +140,22 @@ Best regards
 <Your name here>
 ```
 
+### Nudge on Slack
+
+It is also helpful to send a Slack message to the Pulsar [Dev channel](https://apache-pulsar.slack.com/archives/C5ZSVEN4E). Here's an example:
+```
+Release vote started for the Reactive Java client for Apache Pulsar 0.5.3 based on 0.5.3-candidate-1:
+https://lists.apache.org/thread/lv3yvv8nvm5b62kptzdtmwrpkrvh4sj4
+Please help validate the release and vote!
+```
+
 ## Release Validation
 
 The source code should be validated that it matches the voted hash.
 
 Download the source artifacts
 ```
-VERSION=0.5.1
+VERSION=0.5.3
 RC=1
 mkdir source-comparison
 cd source-comparison
@@ -195,9 +205,9 @@ The [validate_staging_repo.sh](https://github.com/apache/pulsar-client-reactive/
 
 example of using the `validate_staging_repo.sh` script:
 ```
-VERSION=0.5.2
+VERSION=0.5.3
 # check the release vote email for the staging repo url
-STAGING_REPO=https://repository.apache.org/content/repositories/orgapachepulsar-1261
+STAGING_REPO=https://repository.apache.org/content/repositories/orgapachepulsar-1266
 ./scripts/validate_staging_repo.sh $VERSION $STAGING_REPO
 ```
 
@@ -218,8 +228,8 @@ repositories {
 }
 
 dependencies {
-    implementation "org.apache.pulsar:pulsar-client-reactive-adapter:0.5.1"
-    implementation "org.apache.pulsar:pulsar-client-reactive-producer-cache-caffeine:0.5.1"
+    implementation "org.apache.pulsar:pulsar-client-reactive-adapter:0.5.3"
+    implementation "org.apache.pulsar:pulsar-client-reactive-producer-cache-caffeine:0.5.3"
 }
 ```
 
@@ -242,12 +252,12 @@ With Maven:
     <dependency>
         <groupId>org.apache.pulsar</groupId>
         <artifactId>pulsar-client-reactive-adapter</artifactId>
-        <version>0.5.1</version>
+        <version>0.5.3</version>
     </dependency>
     <dependency>
         <groupId>org.apache.pulsar</groupId>
         <artifactId>pulsar-client-reactive-producer-cache-caffeine</artifactId>
-        <version>0.5.1</version>
+        <version>0.5.3</version>
     </dependency>
 </dependencies>
 ```
@@ -302,11 +312,11 @@ public class HelloPulsarClientReactive {
 ### Create the git tag for the release based on the release candidate tag
 
 ```shell
-VERSION=0.5.2
-ASFUSER=asfuserid
+VERSION=0.5.3
+APACHEID=asfuserid
 RC_TO_PROMOTE=1
 TAG_TO_PROMOTE="v$VERSION-candidate-$RC_TO_PROMOTE"
-git tag -u $ASFUSER@apache.org v$VERSION -m "Release v$VERSION" $TAG_TO_PROMOTE^{}
+git tag -u $APACHEID@apache.org v$VERSION -m "Release v$VERSION" $TAG_TO_PROMOTE^{}
 git push origin v$VERSION
 
 # if you are working from a fork, also push upstream
@@ -331,7 +341,7 @@ After releasing, the artifacts will be available under https://repository.apache
 Please ask a PMC member to complete this step. This will make the source package available at https://archive.apache.org/dist/pulsar/.
 
 ```shell
-VERSION=0.5.2
+VERSION=0.5.3
 RC_TO_PROMOTE=1
 ARTIFACT_TO_PROMOTE="pulsar-client-reactive-$VERSION-candidate-$RC_TO_PROMOTE"
 APACHEID=asfuserid
@@ -393,7 +403,7 @@ The Pulsar Team
 
 Here's a command line approach for Linux:
 ```
-VERSION=0.5.1
+VERSION=0.5.3
 sed -i "s/^:latest_version: .*/:latest_version: $VERSION/" README.adoc
 git add README.adoc
 git commit -m "Update version in README.adoc to $VERSION"
@@ -401,7 +411,7 @@ git commit -m "Update version in README.adoc to $VERSION"
 
 Here's a command line approach for Mac:
 ```
-VERSION=0.5.1
+VERSION=0.5.3
 sed -i '' "s/^:latest_version: .*/:latest_version: $VERSION/" README.adoc
 git add README.adoc
 git commit -m "Update version in README.adoc to $VERSION"
