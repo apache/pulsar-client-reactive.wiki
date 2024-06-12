@@ -46,8 +46,7 @@ cd $HOME
 mkdir pulsar-client-reactive-releases
 cd pulsar-client-reactive-releases
 
-svn mkdir --username $APACHEID -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-
-reactive-$RCVERSION
+svn mkdir --username $APACHEID -m "Add directory for pulsar-client-reactive $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
 
 svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$RCVERSION
 
