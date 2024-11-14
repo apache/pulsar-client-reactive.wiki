@@ -154,7 +154,8 @@ The tag to be voted upon:
 v${RC_VERSION} (8c8d087abaa04c413150d6931451996e9fad8c2c)
 https://github.com/apache/pulsar-client-reactive/releases/tag/v${RC_VERSION}
 
-Please download the source package, and follow detailed instructions for pulsar-client-reactive release validation at https://github.com/apache/pulsar-client-reactive/wiki/Release-process#release-validation .
+Please download the source package, and follow detailed instructions for pulsar-client-reactive release validation at
+https://github.com/apache/pulsar-client-reactive/wiki/Releases#validating-release-candidates.
 
 Best regards
 
