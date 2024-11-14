@@ -4,7 +4,7 @@
 
 ### Set common variables
 
-Execute the following to set variables that are used in most steps below.=
+Adjust the values as necessary and then execute the following to set variables that are used in most steps below.=
 ```
 CURRENT_VERSION=0.5.9
 VERSION=0.5.10
