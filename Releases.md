@@ -13,7 +13,6 @@ RC=1
 RC_VERSION="${VERSION}-candidate-${RC}"
 TAG="v${RC_VERSION}"
 APACHEID=asfuserid
-# Adjust the following as necessary to point to your local copy of the project repo
 PULSAR_CLIENT_REACTIVE_HOME="$HOME/repos/pulsar-client-reactive"
 ```
 #### Set the version
