@@ -338,14 +338,19 @@ git commit -m "[Release $VERSION] Update next snapshot version to $NEXT_SNAPSHOT
 
 This section contains manual instructions for reviewing and verifying a release candidate.
 
+### Set common variables
+
+Execute the following to set variables that are used in most steps below.=
+```
+VERSION=0.5.10
+RC=1
+```
 ### Validating Source
 
 The source code should be validated that it matches the voted hash.
 
 Download the source artifacts
 ```
-VERSION=0.5.9
-RC=1
 mkdir source-comparison
 cd source-comparison
 curl -L -O https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-reactive-$VERSION-candidate-$RC/pulsar-client-reactive-$VERSION-src.tar.gz
@@ -394,9 +399,8 @@ The [validate_staging_repo.sh](https://github.com/apache/pulsar-client-reactive/
 
 example of using the `validate_staging_repo.sh` script:
 ```
-VERSION=0.5.3
 # check the release vote email for the staging repo url
-STAGING_REPO=https://repository.apache.org/content/repositories/orgapachepulsar-1266
+STAGING_REPO=https://repository.apache.org/content/repositories/orgapachepulsar-XYZ
 ./scripts/validate_staging_repo.sh $VERSION $STAGING_REPO
 ```
 
@@ -412,12 +416,12 @@ With Gradle:
 repositories {
     mavenCentral()
     maven {
-        url 'https://repository.apache.org/content/repositories/orgapachepulsar-1195/'
+        url 'https://repository.apache.org/content/repositories/orgapachepulsar-XYZ/'
     }
 }
 
 dependencies {
-    implementation "org.apache.pulsar:pulsar-client-reactive-adapter:0.5.3"
+    implementation "org.apache.pulsar:pulsar-client-reactive-adapter:$VERSION"
     implementation "org.apache.pulsar:pulsar-client-reactive-producer-cache-caffeine:0.5.3"
 }
 ```
@@ -428,7 +432,7 @@ With Maven:
 <repository>
 	<id>apache.release.staging</id>
 	<name>Apache Release Staging Repository</name>
-	<url>https://repository.apache.org/content/repositories/orgapachepulsar-1195/</url>
+	<url>https://repository.apache.org/content/repositories/orgapachepulsar-XYZ/</url>
 	<releases>
 		<enabled>true</enabled>
 	</releases>
@@ -441,12 +445,12 @@ With Maven:
     <dependency>
         <groupId>org.apache.pulsar</groupId>
         <artifactId>pulsar-client-reactive-adapter</artifactId>
-        <version>0.5.3</version>
+        <version>$VERSION</version>
     </dependency>
     <dependency>
         <groupId>org.apache.pulsar</groupId>
         <artifactId>pulsar-client-reactive-producer-cache-caffeine</artifactId>
-        <version>0.5.3</version>
+        <version>$VERSION</version>
     </dependency>
 </dependencies>
 ```
